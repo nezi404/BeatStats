@@ -1,0 +1,4 @@
+agno
+ddgs
+pyLast
+chromadb
