@@ -1,20 +1,8 @@
-import asyncio
+from agno.tools import Toolkit
 import datetime
 from html import parser
-import os
 from random import choice
 import requests
-
-from agno.agent import Agent
-from agno.models.google import Gemini
-from agno.tools.duckduckgo import DuckDuckGoTools
-from agno.tools.knowledge import KnowledgeTools
-from agno.tools import Toolkit
-from agno.knowledge.chunking.fixed import FixedSizeChunking
-from agno.knowledge.embedder.google import GeminiEmbedder
-from agno.knowledge.knowledge import Knowledge
-from agno.knowledge.reader.pdf_reader import PDFReader
-from agno.vectordb.chroma import ChromaDb
 
 
 # Username to be used as default

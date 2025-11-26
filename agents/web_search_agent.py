@@ -1,12 +1,7 @@
 from agno.agent import Agent
-from agno.models.google import Gemini
-from agno.team.team import Team
 from agno.tools.duckduckgo import DuckDuckGoTools
-from agno.tools.knowledge import KnowledgeTools
-from agno.knowledge.chunking.fixed import FixedSizeChunking
 from agno.knowledge.embedder.google import GeminiEmbedder
 from agno.knowledge.knowledge import Knowledge
-from agno.knowledge.reader.pdf_reader import PDFReader
 from agno.vectordb.chroma import ChromaDb
 
 class WebSearchAgent:
@@ -45,25 +40,18 @@ class WebSearchAgent:
                 path="tmp/chromadb",
                 persistent_client=True,
                 embedder=GeminiEmbedder(),
-            ).add_content_async(
-                name="Popular Music Concepts",
-                url=(
-                    "https://hugoribeiro.com.br/area-restrita/"
-                    "Shuker-Popular_Music_Culture-The_Key_Concepts.pdf"
-                ),
-                reader=PDFReader(
-                    name="Fixed Size Chunking Reader",
-                    chunking_strategy=FixedSizeChunking(),
-                ),
-            ),
+            )
         )
 
+        self.tools =[DuckDuckGoTools()]
+
     def build_agent(self):
+        
         return Agent(
             name="Web Search Agent",
             role="Handle web search requests",
             model=self.model,
-            tools=[DuckDuckGoTools()],
+            tools=self.tools,
             description=self.description,
             knowledge=self.knowledge,
             search_knowledge=True,

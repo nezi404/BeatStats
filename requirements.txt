@@ -5,3 +5,5 @@ chromadb
 sqlalchemy
 fastapi
 openai
+google-genai
+pypdf
